@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Gabriel Fernandes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f172a; /* Azul Escuro Profundo */
+            --accent-color: #2563eb; /* Azul Vibrante */
+            --text-color: #334155; /* Cinza Escuro */
+            --light-text: #64748b; /* Cinza Médio */
+            --bg-color: #f1f5f9;
+            --white: #ffffff;
+            --section-spacing: 2.5rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Container Principal */
+        .resume-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--white);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 300px 1fr; /* Barra lateral fixa e conteúdo fluido */
+        }
+
+        /* Barra Lateral (Esquerda) */
+        .sidebar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px 25px;
+            text-align: left;
+        }
+
+        .profile-section {
+            margin-bottom: 40px;
+        }
+
+        .name-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .name-title h2 {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #94a3b8; /* Cinza claro */
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-info ul {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            word-break: break-all;
+        }
+
+        .contact-info i {
+            width: 25px;
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-color);
+        }
+
+        .skills-section h3, .education-section h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .skill-tag {
+            background-color: rgba(255,255,255,0.1);
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+        }
+
+        .education-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .education-item p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Conteúdo Principal (Direita) */
+        .main-content {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .summary-text {
+            color: var(--text-color);
+            margin-bottom: var(--section-spacing);
+            text-align: justify;
+        }
+
+        .experience-item {
+            margin-bottom: 30px;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 13px;
+            height: 13px;
+            background: var(--white);
+            border: 3px solid var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .job-company {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: var(--light-text);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .job-location {
+            font-size: 0.8rem;
+            color: var(--light-text);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Botão de Impressão (Apenas tela) */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            background-color: #1d4ed8;
+        }
+
+        /* Media Queries para Responsividade e Impressão */
+        @media (max-width: 768px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+                margin: 0;
+                width: 100%;
+                border-radius: 0;
+            }
+            .sidebar {
+                padding: 30px 20px;
+            }
+            .main-content {
+                padding: 30px 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .resume-container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .sidebar {
+                -webkit-print-color-adjust: exact;
+                background-color: var(--primary-color) !important;
+                color: white !important;
+            }
+            /* Forçar quebra de página limpa se necessário */
+            .experience-item {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Salvar como PDF
+    </button>
+
+    <div class="resume-container">
+        <aside class="sidebar">
+            <div class="profile-section name-title">
+                <h1>Gabriel<br>Fernandes</h1>
+                <h2>Analista de Sistemas</h2>
+            </div>
+
+            <div class="profile-section contact-info">
+                <ul>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:gabrieleduardoarrudafernandes@outlook.com">gabrieleduardoarrudafernandes@outlook.com</a>
+                    </li>
+                    <li>
+                        <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/gabrielarruda-fernandes" target="_blank">linkedin.com/in/gabrielarruda-fernandes</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Uberaba, Minas Gerais, Brasil
+                    </li>
+                </ul>
+            </div>
+
+            <div class="profile-section education-section">
+                <h3>Formação Acadêmica</h3>
+                <div class="education-item">
+                    <h4>Análise e Desenvolvimento de Sistemas</h4>
+                    <p>Uniube - Universidade de Uberaba</p>
+                    <p>Fevereiro de 2023 - Cursando</p>
+                </div>
+            </div>
+
+            <div class="profile-section skills-section">
+                <h3>Competências</h3>
+                <div class="skill-tag">Administração de sistemas Linux</div>
+                <div class="skill-tag">Banco de Dados Oracle</div>
+                <div class="skill-tag">Linguagem SQL</div>
+                <div class="skill-tag">Programação Apex</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Gestão de Ambientes</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section>
+                <h2 class="section-title"><i class="fas fa-user-tie"></i> Resumo Profissional</h2>
+                <p class="summary-text">
+                    Atualmente atuando como Analista de Sistemas, possuo experiência consolidada na gestão e manutenção de ambientes Oracle e servidores Linux, assegurando a estabilidade e a performance dos sistemas. Minha atuação envolve a aplicação proficiente da linguagem SQL para a manipulação e análise de dados, otimizando consultas e garantindo a integridade das informações.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiência Profissional</h2>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title">Analista de Sistemas</span>
+                        <span class="job-date">Dezembro de 2024 - Presente (1 ano 2 meses)</span>
+                    </div>
+                    <span class="job-company">Ônix Louças Sanitárias</span>
+                    <span class="job-location">Uberaba, Minas Gerais, Brasil</span>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title">Auxiliar de Computação</span>
+                        <span class="job-date">Janeiro de 2022 - Outubro de 2023 (1 ano 10 meses)</span>
+                    </div>
+                    <span class="job-company">LS Guarato LTDA</span>
+                    <span class="job-location">Uberaba, Minas Gerais, Brasil</span>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title">Alimentador de Linha de Produção</span>
+                        <span class="job-date">Abril de 2021 - Janeiro de 2022 (10 meses)</span>
+                    </div>
+                    <span class="job-company">Smurfit Kappa do Brasil Indústria de Embalagens</span>
+                    <span class="job-location">Uberaba, Minas Gerais, Brasil</span>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title">Monitor de Redes</span>
+                        <span class="job-date">Março de 2019 - Setembro de 2019 (7 meses)</span>
+                    </div>
+                    <span class="job-company">SEPI TELECOM</span>
+                    <span class="job-location">Uberaba, Minas Gerais, Brasil</span>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title">Auxiliar de Produção</span>
+                        <span class="job-date">Janeiro de 2018 - Agosto de 2018 (8 meses)</span>
+                    </div>
+                    <span class="job-company">Jat Guará</span>
+                    <span class="job-location">Uberaba, Minas Gerais, Brasil</span>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title">Jovem Aprendiz</span>
+                        <span class="job-date">Novembro de 2015 - Abril de 2016 (6 meses)</span>
+                    </div>
+                    <span class="job-company">CMAA - Usina Vale do Tijuco</span>
+                    <span class="job-location">Uberaba, Minas Gerais, Brasil</span>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>
